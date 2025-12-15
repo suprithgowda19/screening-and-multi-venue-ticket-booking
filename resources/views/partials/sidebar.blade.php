@@ -50,13 +50,13 @@
                     {{-- BOOKINGS --}}
                     {{-- ========================= --}}
                     <li class="sidebar-list">
-                        <a class="sidebar-link sidebar-title link-nav" href="">
+                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('admin.shows.index') }}">
                             <i data-feather="credit-card"></i>
                             <span>Bookings / Tickets</span>
                         </a>
                     </li>
 
-            
+
                     <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title" href="javascript:void(0)">
                             <i data-feather="settings"></i>
@@ -72,7 +72,14 @@
                         </ul>
                     </li>
 
-                   
+                    <li class="sidebar-list">
+                        <a class="sidebar-link sidebar-title link-nav" href="">
+                            <i data-feather="credit-card"></i>
+                            <span>Shows</span>
+                        </a>
+                    </li>
+
+
 
                     <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav" href="">
@@ -82,7 +89,7 @@
                     </li>
 
 
-                   
+
                     <li class="sidebar-list">
                         <a class="sidebar-link sidebar-title link-nav" href="">
                             <i data-feather="cpu"></i>

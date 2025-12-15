@@ -97,4 +97,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     // Slots
     // ------------------
     Route::resource('slots', SlotController::class);
+    // ------------------
+    Route::get('shows', [ScreenSlotAssignmentController::class, 'showsIndex'])
+        ->name('shows.index');
+
+    Route::get('shows/{ssa}', [ScreenSlotAssignmentController::class, 'showsShow'])
+        ->name('shows.show');
 });
