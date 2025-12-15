@@ -10,7 +10,6 @@ class VenueController extends Controller
 {
     /**
      * Display a listing of venues.
-     * Frontend (DataTables) handles search, sorting, pagination.
      */
     public function index()
     {
@@ -32,15 +31,14 @@ class VenueController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name'    => ['required', 'string', 'max:255', 'unique:venues,name'],
             'address' => ['nullable', 'string'],
-         
         ]);
 
         Venue::create([
-            'name'    => $request->name,
-            'address' => $request->address,
+            'name'    => $validated['name'],
+            'address' => $validated['address'] ?? null,
             'active'  => $request->boolean('active'),
         ]);
 
@@ -52,31 +50,22 @@ class VenueController extends Controller
     /**
      * Show the form for editing a venue.
      */
-    public function edit($id)
+    public function edit(Venue $venue)
     {
-        $venue = Venue::findOrFail($id);
-
         return view('admin.venues.edit', compact('venue'));
     }
 
     /**
      * Update a venue.
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Venue $venue)
     {
-        $request->validate([
-            'name'    => ['required', 'string', 'max:255', 'unique:venues,name,' . $id],
+        $validated = $request->validate([
+            'name'    => ['required', 'string', 'max:255', 'unique:venues,name,' . $venue->id],
             'address' => ['nullable', 'string'],
-         
         ]);
 
-        $venue = Venue::findOrFail($id);
-
-        $venue->update([
-            'name'    => $request->name,
-            'address' => $request->address,
-         
-        ]);
+        $venue->update($validated);
 
         return redirect()
             ->route('admin.venues.index')
@@ -86,9 +75,8 @@ class VenueController extends Controller
     /**
      * Delete a venue.
      */
-    public function destroy($id)
+    public function destroy(Venue $venue)
     {
-        $venue = Venue::findOrFail($id);
         $venue->delete();
 
         return redirect()

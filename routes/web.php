@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\ScreenController;
 use App\Http\Controllers\Admin\MovieController;
 use App\Http\Controllers\Admin\SlotController;
 use App\Http\Controllers\Admin\ScreenSlotAssignmentController;
+use App\Http\Controllers\Admin\Seats\SeatController;
+
 // ------------------
 // PUBLIC ROUTES
 // ------------------
@@ -60,6 +62,23 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('screens.toggle-status');
 
     Route::resource('screens', ScreenController::class);
+    Route::prefix('screens/{screen}/seats')
+        ->name('screens.seats.')
+        ->group(function () {
+
+            Route::get('create', [SeatController::class, 'create'])
+                ->name('create');
+
+            Route::post('/', [SeatController::class, 'store'])
+                ->name('store');
+
+            Route::get('edit', [SeatController::class, 'edit'])
+                ->name('edit');
+
+            Route::put('/', [SeatController::class, 'update'])
+                ->name('update');
+        });
+
 
     // ------------------
     // Movies
@@ -68,8 +87,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         ->name('movies.toggle-status');
 
     Route::resource('movies', MovieController::class);
+
+    // ------------------
+    // Screen Slot Assignments
+    // ------------------
     Route::resource('ssa', ScreenSlotAssignmentController::class)->names('ssa');
 
-    
+    // ------------------
+    // Slots
+    // ------------------
     Route::resource('slots', SlotController::class);
 });

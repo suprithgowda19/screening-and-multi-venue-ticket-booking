@@ -12,7 +12,7 @@ class Screen extends Model
     protected $fillable = [
         'venue_id',
         'name',
-        'capacity',
+
         'status',
     ];
 
@@ -30,16 +30,21 @@ class Screen extends Model
     {
         return $this->hasMany(ScreenSlotAssignment::class);
     }
-
-    public function bookings()
+    public function activeSeats()
     {
-        return $this->hasManyThrough(
-            Booking::class,
-            ScreenSlotAssignment::class,
-            'screen_id',
-            'show_id',
-            'id',
-            'id'
-        );
+        return $this->seats()->where('status', 'active');
+    }
+
+    public function canEditSeats(): bool
+    {
+        return true; // later: return ! $this->hasBookings();
+    }
+    public function getCapacityAttribute(): int
+    {
+        return $this->activeSeats()->count();
+    }
+    public function hasSeatLayout(): bool
+    {
+        return $this->seats()->exists();
     }
 }
