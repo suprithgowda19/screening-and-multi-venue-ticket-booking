@@ -8,19 +8,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Seat extends Model
 {
     protected $fillable = [
-        'screen_id',
+        'seat_layout_id',
         'row_label',
         'seat_number',
+        'label',
         'type',
         'status',
     ];
 
     /**
-     * Seat belongs to a Screen
+     * Parent layout
      */
-    public function screen(): BelongsTo
+    public function layout(): BelongsTo
     {
-        return $this->belongsTo(Screen::class);
+        return $this->belongsTo(SeatLayout::class, 'seat_layout_id');
     }
-   
 }

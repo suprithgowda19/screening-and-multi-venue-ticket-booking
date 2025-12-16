@@ -43,4 +43,8 @@ class ScreenSlotAssignment extends Model
     {
         return $this->belongsTo(Movie::class);
     }
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class, 'screen_slot_assignment_id');
+    }
 }
