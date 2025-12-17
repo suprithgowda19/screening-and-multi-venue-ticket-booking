@@ -102,7 +102,7 @@
                     {{-- ========================= --}}
 
                     <li class="sidebar-list">
-                        <a class="sidebar-link sidebar-title link-nav" href="">
+                        <a class="sidebar-link sidebar-title link-nav" href="{{ route('admin.users.index') }}">
                             <i data-feather="users"></i>
                             <span>Users</span>
                         </a>

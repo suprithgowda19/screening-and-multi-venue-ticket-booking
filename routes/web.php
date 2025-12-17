@@ -19,6 +19,8 @@ use App\Http\Controllers\Admin\SlotController;
 use App\Http\Controllers\Admin\ScreenSlotAssignmentController;
 use App\Http\Controllers\Admin\SeatLayoutController;
 use App\Http\Controllers\Admin\SeatSectionController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\DelegateFormController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,7 +28,7 @@ use App\Http\Controllers\Admin\SeatSectionController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', fn () => view('welcome'));
+Route::get('/', fn() => view('welcome'));
 
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth')
@@ -56,12 +58,11 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 /*
-|--------------------------------------------------------------------------
-| ADMIN PANEL ROUTES
-|--------------------------------------------------------------------------
+|-----------------------------
+| ADMIN ROUTES------------------------------------------
 */
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::middleware('auth', 'role:admin')->prefix('admin')->name('admin.')->group(function () {
 
     /*
     |------------------
@@ -151,4 +152,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('shows/{ssa}', [ScreenSlotAssignmentController::class, 'showsShow'])
         ->name('shows.show');
+    Route::resource('users', UserController::class);
+
+    Route::get('/delegates', [DelegateFormController::class, 'index'])
+        ->name('delegates.index');
+
+    Route::get('/delegates/{delegate}', [DelegateFormController::class, 'show'])
+        ->name('delegates.show');
 });

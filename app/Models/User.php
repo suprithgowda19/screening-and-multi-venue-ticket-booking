@@ -2,20 +2,22 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasRoles;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
+     * Spatie roles guard
+     */
+    protected string $guard_name = 'web';
+
+    /**
+     * Mass assignable attributes
      */
     protected $fillable = [
         'name',
@@ -24,9 +26,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
+     * Hidden attributes
      */
     protected $hidden = [
         'password',
@@ -34,9 +34,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+     * Attribute casting
      */
     protected function casts(): array
     {
@@ -44,5 +42,26 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Screen assigned to this staff user.
+     *
+     * BUSINESS RULE:
+     * One staff → one screen
+     * Multiple staff → same screen allowed
+     */
+    public function screen()
+    {
+        return $this->hasOne(StaffScreenAssignment::class, 'user_id');
+    }
+
+    /**
+     * Convenience accessor:
+     * $user->assignedScreen
+     */
+    public function assignedScreen()
+    {
+        return $this->screen()->with('screen', 'venue');
     }
 }
